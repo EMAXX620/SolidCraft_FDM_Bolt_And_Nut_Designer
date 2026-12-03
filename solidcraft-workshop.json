@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "id": "fdm-bolt-nut-designer",
+  "name": "FDM Bolt & Nut Designer",
+  "kind": "plugin",
+  "version": "3.4.0",
+  "licence": "MIT",
+  "min_app_version": "0.50.0",
+  "summary": "Print-ready bolts, nuts, thumb screws and wing nuts with FDM90 threads (3-60 mm): hex, socket, Phillips, Torx, slotted and thumb heads.",
+  "description": "README.md",
+  "category": "generators",
+  "tags": [
+    "bolts",
+    "nuts",
+    "threads",
+    "fasteners",
+    "fdm",
+    "3d-printing",
+    "thumb-screw",
+    "wing-nut",
+    "torx",
+    "hardware"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "fdm-bolt-nut-designer.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/showcase.png",
+      "role": "image"
+    },
+    {
+      "path": "images/hex.png",
+      "role": "image"
+    },
+    {
+      "path": "images/socket.png",
+      "role": "image"
+    },
+    {
+      "path": "images/phillips.png",
+      "role": "image"
+    },
+    {
+      "path": "images/torx.png",
+      "role": "image"
+    },
+    {
+      "path": "images/slotted.png",
+      "role": "image"
+    },
+    {
+      "path": "images/fluted.png",
+      "role": "image"
+    },
+    {
+      "path": "images/lobed.png",
+      "role": "image"
+    },
+    {
+      "path": "images/legs.png",
+      "role": "image"
+    },
+    {
+      "path": "images/nut.png",
+      "role": "image"
+    },
+    {
+      "path": "images/thumbnut.png",
+      "role": "image"
+    },
+    {
+      "path": "images/starnut.png",
+      "role": "image"
+    },
+    {
+      "path": "images/wingnut.png",
+      "role": "image"
+    }
+  ]
+}
