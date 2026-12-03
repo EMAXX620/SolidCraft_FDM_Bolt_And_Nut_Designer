@@ -1,15 +1,8 @@
 FDM BOLT & NUT DESIGNER PLUGIN FOR SOLIDCRAFT
-Version 3.1.0
+Version 3.4.0
 ======================================================================
 
-<img width="1072" height="771" alt="image" src="https://github.com/user-attachments/assets/0153cea3-e4ba-47f8-b507-4a2e8757f7bd" />
-<img width="705" height="465" alt="image" src="https://github.com/user-attachments/assets/dfcf7fc9-9e01-4053-ba40-a196cbc108db" />
-
-
-
-3.1.0 requires 0.46.0 or later! Tested on 0.48.0
-Buttons combined into one to save ribbon space!
-<img width="393" height="829" alt="image" src="https://github.com/user-attachments/assets/82e92eae-b453-4c07-b6fd-65089ca61631" />
+<img width="1315" height="882" alt="image" src="https://github.com/user-attachments/assets/5cdb1091-ee0c-417b-9f48-78cd83c76a56" />
 
 
 WHAT IT IS
@@ -23,17 +16,23 @@ parts, ready to print:
     nuts fit each other, and nuts and holes made with FDM 90° Threads
     (or the Fusion 360 "FDM90" threads), when you use the same size and
     clearance.
-  - A head of your choice, each with its own button:
-      FDM Hex Bolt       - a hex head, for a wrench
-      FDM Socket Bolt    - a round head with a hex key hole, like a socket
-                       head cap screw
-      FDM Phillips Bolt  - a round head with a Phillips cross (#0 to #4)
-      FDM Torx Bolt      - a round head with a Torx (star) recess, or an
-                           E-Torx head for an E socket
-      FDM Slotted Bolt   - a round head with a slot for a flat screwdriver
-    Each button's window only shows the settings for that head.
+  - One FDM Bolt & Nut button. Part picks Bolt (the default) or Nut,
+    and Type picks the head (or, for a nut, Hex or Thumb):
+      Hex              - a hex head, for a wrench
+      Socket (hex key) - a round head with a hex key hole, like a socket
+                         head cap screw
+      Phillips         - a round head with a Phillips cross (#0 to #4)
+      Torx / E-Torx    - a round head with a Torx (star) recess, or an
+                         E-Torx head for an E socket
+      Slotted          - a round head with a slot for a flat screwdriver
+      Thumb            - a thumb screw you turn by hand: a knurled knob,
+                         a star knob, or a wing / 3- or 4-leg grip
+    Each choice has a picture of what it makes, and the window shows
+    only the settings for the type you pick, and
+    changes as soon as you pick another.
     (For a plain threaded rod, use FDM Rod in FDM 90° Threads.)
-  - FDM Nut makes a hex nut, with its own button.
+  - Part Nut makes a hex nut, or a thumb nut (knurled, star knob,
+    wing nut or leg knob) with the same grips as thumb screws.
   - Round heads can be flat-topped or countersunk (a 90° cone that sits
     flush in a countersunk hole).
   - You set the head's size and thickness, or leave them empty and the
@@ -42,7 +41,10 @@ parts, ready to print:
 
 WHAT YOU NEED
 -------------
-  - SolidCraft (the desktop version).
+  - SolidCraft 0.50 or newer (the desktop version). Version 3.3 uses
+    SolidCraft 0.50's pictures beside the choices; older SolidCraft
+    refuses it and says which version it needs. On SolidCraft 0.46 to
+    0.49, use version 3.2.0; on 0.45, use 2.4.3.
   - The file fdm-bolt-nut-designer.zip. This is the plugin. Don't unzip it;
     SolidCraft installs the zip directly.
 
@@ -57,15 +59,18 @@ HOW TO INSTALL
   3. Click "Install plugin..." and choose fdm-bolt-nut-designer.zip.
   4. Click Install.
 
-Six new buttons appear on the ribbon in the "Plugins" group: FDM Hex
-Bolt, FDM Socket Bolt, FDM Phillips Bolt, FDM Torx Bolt, FDM Slotted
-Bolt and FDM Nut. They're also in the Plugins menu. All six have the
-same plug icon, because SolidCraft doesn't let plugins choose their
-own icons yet.
+One button appears on the ribbon in the "Plugins" group: FDM Bolt &
+Nut, with a tilted bolt-and-nut-and-nozzle icon. It's also in the
+Plugins menu.
 
-The settings windows don't show explanations when you hover over a
-setting; this guide explains each one. (SolidCraft limits how big a
-plugin's settings can be, and six windows only fit without them.)
+Hover over a setting in the window to see what it does.
+
+Upgrading from version 3.0 (FDM Bolt and FDM Nut buttons): remove the
+old version first, as below. Remembered settings carry over.
+
+Upgrading from version 2 (the five separate bolt buttons): remove the
+old version first, as below. Settings remembered by the old bolt
+buttons don't carry over; the nut's do.
 
 Upgrading from FDM Bolt Designer (version 1.x): the plugin has a new
 name, so first click Remove on "FDM Bolt Designer" in Preferences >
@@ -78,26 +83,80 @@ Remove on "FDM Bolt & Nut Designer", then install the new zip.
 
 HOW TO USE IT
 -------------
-Click the button for the head you want. A window opens with that
-head's settings and the thread settings; click Run. You don't need to
+Click FDM Bolt & Nut. Leave Part on Bolt, pick a Type, and the window
+shows that head's settings and the thread settings; click Run.
+(For a nut, set Part to Nut: see FDM NUT below.) You don't need to
 select anything first.
+
+Under each setting left on "auto" or empty, a grey line says what it
+will use, and changes as you change the others: for example "auto
+uses 2 mm" under Pitch, or "auto uses the 8 mm key" under Hex socket
+size. If a setting won't work, the line under it says why ("won't
+work: ...") before you click Run. With Remember Settings ticked, the
+lines show the remembered settings instead, marked "Remembered
+setting:".
+
+The settings are listed in a set order: what to make first, then the
+head, the thread, the nut's settings, and Hand, Axis and Body name last.
+(SolidCraft before 0.49.1 lists the ones that need a value first.)
 
   Remember Settings/Use Last Settings
                 Same as in FDM 90° Threads: tick it to reuse the
-                settings from the last bolt this button made in this
-                design. Each button remembers its own.
+                settings from the last bolt made in this design,
+                including its head type, or from the last nut when
+                Part is Nut. Bolts and nuts each remember their own.
+
+  Part          Bolt (the default) or Nut. The settings change to
+                suit it.
+
+  Type          Hex, Socket (hex key), Phillips, Torx / E-Torx, Slotted
+                or Thumb; a nut offers Hex or Thumb. The settings below
+                that the choice doesn't use are hidden.
+
+THUMB SCREWS AND THUMB NUTS (Type: Thumb)
+
+A grip you turn by hand, instead of a head for a tool. Every grip is an
+upright shape with a flat top and bottom and straight sides, so it
+prints without supports: a thumb screw head-down, a thumb nut flat.
+
+  Grip          "Knurled (flutes)" - a round knob with rounded flutes
+                                     down its side (the default)
+                "Star knob (lobes)" - a hub with round lobes
+                "Wing / legs"       - straight legs with rounded tips
+                                      from a round hub: 2 legs make a
+                                      wing nut, 3 or 4 a spider knob
+
+  Points / legs How many flutes (6 to 36), lobes (3 to 12) or legs
+                (2 to 8). Leave empty for auto: a flute about every
+                4 mm around the knob, 5 lobes, or 3 legs.
+
+  Grip diameter Across the outside of the grip (to the leg tips for
+                Wing / legs). Leave empty for auto: about 2.5 x the
+                thread plus 6 mm for knurled, 3 x plus 6 for a star
+                knob, 4 x plus 10 for legs (31, 36 and 50 mm on M10).
+
+  Grip height   How tall the grip is: a thumb screw's head, or the
+                whole thumb nut. Leave empty for auto (11 mm knob,
+                8 mm legs on M10).
+
+  Hub diameter  Wing / legs only: the round middle around the thread.
+                Leave empty for auto (22 mm on M10). The legs are a
+                little under half the hub wide.
+
+  The grip always keeps a wall of at least 1.2 mm (more on big
+  threads) around the thread; the plugin says what to change if it
+  wouldn't. Thumb heads have no drive recess.
 
 THE HEAD
 
-  Head shape    FDM Socket, Phillips, Torx and Slotted Bolt
-                (not E-TORX):
+  Head shape    Socket, Phillips, Torx and Slotted heads (not used by
+                E-TORX):
                   "cylinder"    - a flat-topped round head
                   "countersunk" - a 90° cone, for countersunk holes
 
-  Head size (across flats)   (FDM Hex Bolt)
-                The wrench size, for example 13 for a 13 mm wrench.
-  Head diameter (FDM Socket, Phillips, Torx and Slotted Bolt)
-                The round head's diameter. (For E-TORX, see below.)
+  Head size     Hex: the wrench size (width across flats), for
+                example 13 for a 13 mm wrench. Round heads: the head's
+                diameter. (For E-TORX, see Torx size.)
                 Leave empty for the standard size.
 
   Head thickness
@@ -106,7 +165,7 @@ THE HEAD
                 A countersunk head has to be at least as thick as its
                 cone; the plugin tells you the minimum if it's too thin.
 
-  Flat head top (easier to print)   (FDM Hex Bolt, ticked by default)
+  Flat head top (easier to print)   (Hex, ticked by default)
                 Keeps the top of the hex head a flat hexagon, so the
                 whole head sits on the print bed for a good first layer.
                 Untick it for the 30° bevel real hex bolts have on top.
@@ -115,16 +174,16 @@ THE HEAD
                 Bevels the top edge of a flat-topped round head
                 slightly.
 
-THE DRIVE (each round-head button shows its own)
+THE DRIVE (shown for the head type that uses it)
 
-  Hex socket size   (FDM Socket Bolt)
+  Hex socket size   (Socket)
                 The hex key the socket fits: "auto" picks the standard
                 one for the thread, or choose a size (metric 1.5 to 27
                 mm, or inch 1/16 to 5/8 in).
 
-  Phillips size (FDM Phillips Bolt) "auto", or #0, #1, #2, #3, #4.
+  Phillips size (Phillips) "auto", or #0, #1, #2, #3, #4.
 
-  Slot (screwdriver blade)   (FDM Slotted Bolt)
+  Slot (screwdriver blade)   (Slotted)
                 "auto", or a screwdriver blade as thickness x width,
                 for example 1 x 5.5 mm. The slot is as wide as the
                 blade is thick and as long as the blade is wide, plus
@@ -133,23 +192,21 @@ THE DRIVE (each round-head button shows its own)
                 standard slot for the thread, or a smaller blade if
                 that won't fit the head.
 
-  Full-width slot   (FDM Slotted Bolt, unticked by default)
+  Full-width slot   (Slotted, unticked by default)
                 Tick it to run the slot right across the head, like
                 a classic slotted screw.
 
-  Style   (FDM Torx Bolt)
+  Torx style   (Torx / E-Torx)
                   "TORX"   - a round head with a Torx (star) recess for
                              a T bit (the default)
                   "E-TORX" - the head itself is an external Torx
                              shape, for an E socket
 
-  Torx size   (FDM Torx Bolt)
-                "auto", or a size from the list. Sizes that go
-                together are listed in pairs, such as "T25 / E5": the
-                E5 socket fits the same shape as a T25 bit. TORX uses
-                the T size, E-TORX the E size. T27, T45 and T90 are
-                TORX only, and E14 is E-TORX only. (There's no E25:
-                for a T25-size shape, the E size is E5.)
+  Torx size   (Torx / E-Torx)
+                "auto", or a size from the list. The list follows the
+                Torx style: T6 to T100 for TORX, E4 to E24 for E-TORX.
+                (E sizes are smaller numbers: the E socket for a
+                T25-size shape is E5.)
                 "auto" for TORX picks the biggest T size that suits
                 the Head diameter (for example T50 on an M10 socket
                 head). "auto" for E-TORX uses the Head diameter if you
@@ -181,8 +238,9 @@ THE THREAD
 
   Diameter, Pitch, Clearance class, Hand
                 The same as in FDM 90° Threads, for sizes 3 mm to 60 mm.
-                The diameter list shows each size with its pitches, for
-                example "20 (2, 3, 4)" is 20 mm with pitch 2, 3 or 4.
+                Pick the Diameter (for example "12 mm"), and the Pitch
+                list then offers only that size's pitches ("auto", 2
+                or 3 for 12 mm). "auto" is the usual pitch for the size.
                 Use the same clearance as the nut or threaded hole the
                 bolt goes into.
 
@@ -201,9 +259,13 @@ WHERE IT GOES
   Axis          The bolt starts at the origin of the design with its
                 head and points along the axis. With Z (the default)
                 it stands head-down on the floor of the design, the
-                way you'd usually print it. It's named after the bolt,
-                for example "FDM90-10x2 x 25 socket bolt". Move or
-                rename it afterwards if you need to.
+                way you'd usually print it. Move it afterwards if you
+                need to.
+
+  Body name     Optional. Leave it empty and the bolt is named after
+                itself, for example "FDM90-10x2 x 25 socket bolt"
+                (with "(2)", "(3)" and so on from the second one in a
+                design). A name you type is used exactly as typed.
 
 Things to know:
   - The bolt is made from ordinary SolidCraft steps (a cylinder,
@@ -220,6 +282,12 @@ Things to know:
     the sketch group's eye in the browser is turned off. Only that
     bolt's or nut's sketches are hidden; click the group's eye to show
     them again.
+  - Every name the plugin gives (the part, its timeline folder, its
+    sketches and steps) is unique in the design, as SolidCraft 0.45
+    requires. Each part's step and sketch names end in its number in
+    the design, for example "FDM90-10x2 0.100e head (2)", and from the
+    second part on the part itself is numbered too, for example
+    "FDM90-10x2 x 20 hex bolt (2)". The count is kept in the design.
   - The plugin doesn't update the bolt if you change something later.
     Delete its steps from the timeline and run it again.
   - Small threads (3 to 5 mm) are at the limit of FDM printing; see
@@ -228,10 +296,15 @@ Things to know:
 
 FDM NUT
 -------
-Click FDM Nut. Like the bolt buttons, it needs nothing selected. The
+Click FDM Bolt & Nut and set Part to Nut. It needs nothing selected. The
 nut lies flat on the floor of the design (with Axis Z), ready to print.
 
-  Size, Pitch   The thread, as for bolts.
+  Type          Hex (the default) or Thumb. Thumb makes a thumb nut:
+                see THUMB SCREWS AND THUMB NUTS above. Thickness, Width
+                across flats and Chamfer outer are for hex nuts only.
+
+  Diameter, Pitch
+                The thread, as for bolts.
 
   Tolerance (clearance)
                 The printing clearance. Use the same one as the bolt
@@ -257,7 +330,7 @@ nut lies flat on the floor of the design (with Axis Z), ready to print.
                   "custom" - the size in Chamfer outer size: how far
                              the bevel cuts in from the corners
 
-  Hand, Axis, Remember Settings
+  Hand, Axis, Body name, Remember Settings
                 As for bolts. The nut's steps go into one timeline
                 folder named after it, for example
                 "FDM90-10x2 0.100e nut".
@@ -278,15 +351,11 @@ IF SOMETHING GOES WRONG
       head. Choose a smaller one, use "auto", or make the head bigger.
       For a slot, ticking Full-width slot also works.
 
-  "... is an E-TORX size only" / "... is a T (recess) size only"
-      The Torx size you picked isn't in the series the Style uses.
-      Pick a pair (like "T25 / E5"), or change the Style.
-
   "an E.. head is too small for a N mm thread"
   "E-TORX sizes go up to E24 ..."
       The E-Torx head would be narrower than the thread allows.
       Choose a bigger E size or "auto", or for big threads use
-      FDM Hex Bolt or Style TORX.
+      Type Hex or Torx style TORX.
 
   "... goes too far for this head"
       The Drive depth would leave too thin a floor, or break out
@@ -305,8 +374,8 @@ IF SOMETHING GOES WRONG
 
   "... has no N mm pitch; choose ..."
   "... goes up to a N mm clearance"
-      As in FDM 90° Threads: pick one of the listed pitches, or a
-      smaller clearance.
+      Pick "auto" or one of the pitches the list offers, or a smaller
+      clearance.
 
 
 THE SOURCE CODE (fdm-bolt-nut-designer-source.zip)
@@ -321,4 +390,3 @@ To rebuild: ./build.sh. It needs clang (with WebAssembly support),
 wasm-ld and python3; README.md has the details and a list of the files,
 including the tests, which run the plugin against a pretend SolidCraft
 and draw the bolt or nut it would build.
-
