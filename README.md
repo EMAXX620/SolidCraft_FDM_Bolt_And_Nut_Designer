@@ -86,3 +86,8 @@ python3 test/hints.py build/core.wasm
 ```
 
 See [`docs/DEVELOPING.md`](docs/DEVELOPING.md) for how the plugin builds each part and how the dialog is put together, and [`CHANGELOG.md`](CHANGELOG.md) for the version history.
+
+## License
+
+[MIT](LICENSE)
+
